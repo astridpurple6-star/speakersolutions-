@@ -1,0 +1,409 @@
+/* Paleta de colores inspirada en 903: Oscuro con acentos claros */
+:root {
+    --color-fondo-principal: #1a1a1a; /* Gris muy oscuro, casi negro */
+    --color-fondo-secundario: #2c2c2c;
+    --color-texto-claro: #ffffff;
+    --color-acento: #00bcd4; /* Un azul/cian brillante para resaltar */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif; /* Fuente moderna */
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-fondo-principal);
+    color: var(--color-texto-claro);
+    line-height: 1.6;
+}
+
+/* --- Cabecera (Hero Section) --- */
+.hero {
+    /* Imagen de fondo de producción */
+    background: url('images/fondo-producion.jpg') center center no-repeat; 
+    background-size: cover;
+    min-height: 500px; /* Altura mínima */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 0;
+    /* Oscurece el fondo para que el texto resalte (Overlay) */
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6); /* Capa oscura */
+    z-index: 1;
+}
+
+/* Contenido de la navegación y el héroe por encima del overlay */
+.nav-bar, .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+}
+
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    font-size: 2.8em;
+    font-weight: 700;
+    color: var(--color-acento); /* Color de acento para el logo */
+    margin: 0;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li {
+    display: inline;
+    margin-left: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--color-texto-claro);
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--color-acento);
+}
+
+.hero-content {
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 100px; /* Espacio extra para que no choque con el menú */
+}
+
+.hero-content h2 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    color: var(--color-texto-claro);
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Contenido Principal --- */
+main {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: 50px;
+    padding: 30px;
+    background-color: var(--color-fondo-secundario);
+    border-radius: 5px;
+}
+
+h2, h3 {
+    color: var(--color-acento);
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--color-acento);
+    display: inline-block;
+    padding-bottom: 5px;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Estilo de tarjetas para Servicios, similar a 903 */
+.tarjetas-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: nowrap; /* Evitar que se envuelvan a la siguiente línea */
+    justify-content: center;
+    background-color: transparent !important; /* Quitar el fondo de la sección */
+    padding: 0 !important;
+    margin-top: 30px; /* Espacio después de la imagen de mesa de mezcla */
+}
+
+.tarjeta {
+    background-color: var(--color-fondo-secundario);
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    flex: 1; /* Distribución equitativa del espacio */
+    min-width: 250px;
+    max-width: 350px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    border-top: 3px solid var(--color-acento); /* Resaltado al pasar el mouse */
+}
+
+.tarjeta h3 {
+    color: var(--color-acento);
+    font-size: 1.2em;
+    border-bottom: none;
+}
+
+/* Estilos para las imágenes de servicios */
+.servicio-imagen {
+    margin: 15px 0;
+    text-align: center;
+}
+
+.imagen-servicio {
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.imagen-servicio:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.servicio-lista {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+.servicio-lista li {
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    padding-left: 20px;
+}
+
+.servicio-lista li:before {
+    content: "✓";
+    color: var(--color-acento);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Estilos para la imagen de mesa de mezcla integrada en servicios */
+.mesa-mezcla-container {
+    margin: 20px 0 30px 0;
+    text-align: center;
+}
+
+.mesa-mezcla-imagen {
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mesa-mezcla-imagen:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 30px rgba(0, 188, 212, 0.3);
+}
+
+/* Estilos para el stage plot */
+.stage-plot-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.stage-plot-imagen {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.stage-plot-imagen:hover {
+    transform: scale(1.02);
+}
+
+/* Estilos para la sección de contacto */
+.contacto-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.contacto-item {
+    background: rgba(0, 188, 212, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid rgba(0, 188, 212, 0.3);
+}
+
+.contacto-item h3 {
+    color: var(--color-acento);
+    margin: 0 0 10px 0;
+    border-bottom: none;
+}
+
+.contacto-item a {
+    color: var(--color-texto-claro);
+    text-decoration: none;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+}
+
+.contacto-item a:hover {
+    color: var(--color-acento);
+}
+
+.contacto-descripcion {
+    text-align: center;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 20px;
+}
+
+/* Estilos para la sección de experiencia */
+.experiencia-details {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(0, 188, 212, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid var(--color-acento);
+}
+
+.experiencia-details h3 {
+    color: var(--color-acento);
+    margin-bottom: 15px;
+    border-bottom: none;
+    text-align: left;
+}
+
+.experiencia-details ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.experiencia-details li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    padding-left: 25px;
+}
+
+.experiencia-details li:before {
+    content: "🎯";
+    position: absolute;
+    left: 0;
+}
+
+/* --- Pie de Página --- */
+footer {
+    background-color: #0d0d0d; /* Negro más profundo */
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 0.9em;
+}
+
+/* --- Clases para JavaScript --- */
+.oculto {
+    display: none;
+    opacity: 0;
+    /* La transición se añade al elemento visible */
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out; 
+    transform: translateY(20px);
+}
+
+.visible {
+    display: block !important; /* Asegura que se muestre */
+    opacity: 1 !important; 
+    transform: translateY(0) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .tarjetas-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .tarjeta {
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .contacto-info {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .hero-content h2 {
+        font-size: 2em;
+    }
+    
+    .nav-links li {
+        margin-left: 15px;
+    }
+    
+    .logo {
+        font-size: 2.2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h2 {
+        font-size: 1.8em;
+    }
+    
+    .imagen-servicio {
+        height: 150px;
+    }
+    
+    .mesa-mezcla-imagen {
+        max-height: 250px;
+    }
+    
+    .mesa-mezcla-section {
+        padding: 30px 20px;
+    }
+    
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .nav-links li {
+        margin-left: 0;
+    }
+}
